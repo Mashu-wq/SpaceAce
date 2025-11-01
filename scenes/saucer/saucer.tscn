@@ -1,0 +1,235 @@
+[gd_scene load_steps=18 format=3 uid="uid://mci4gesqc4lh"]
+
+[ext_resource type="PackedScene" uid="uid://l5amewkweun" path="res://scenes/hit_box/hit_box.tscn" id="1_2la2t"]
+[ext_resource type="Script" path="res://scenes/saucer/saucer.gd" id="1_ggfwu"]
+[ext_resource type="Texture2D" uid="uid://n2462abd7cy5" path="res://assets/ships/saucer_1.png" id="1_y8k82"]
+[ext_resource type="PackedScene" uid="uid://b0mrfubjxjs0o" path="res://scenes/health_bar/health_bar.tscn" id="2_cw0m5"]
+[ext_resource type="AudioStream" uid="uid://byhvkvfron3wt" path="res://assets/sounds/misc/sci-fi-door.wav" id="3_pcbru"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3dyfd"]
+radius = 35.0143
+
+[sub_resource type="Animation" id="Animation_wjnok"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HitBox:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HitBox/Sprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HitBox/Sprite2D:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_qq7ma"]
+resource_name = "die"
+length = 1.8
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HitBox/Sprite2D:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.821107, 0, 0.0546505, 1), Color(0.819608, 0, 0.054902, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.8),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_br0yv"]
+resource_name = "shoot"
+length = 3.2
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HitBox/Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6, 1.8, 2, 2.2, 2.4, 2.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 5, 4, 6, 3, 2, 1, 0]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(2, 3.2),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"fire_missle"
+}, {
+"args": [],
+"method": &"stop_shooting"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_w8f28"]
+resource_name = "spin"
+length = 5.0
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HitBox:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.28319]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3s7ru"]
+_data = {
+"RESET": SubResource("Animation_wjnok"),
+"die": SubResource("Animation_qq7ma"),
+"shoot": SubResource("Animation_br0yv"),
+"spin": SubResource("Animation_w8f28")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ow4k1"]
+animation = &"die"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rm8of"]
+animation = &"shoot"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3pwmj"]
+animation = &"spin"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8p7gf"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kt8mr"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_hiv3m"]
+states/die/node = SubResource("AnimationNodeAnimation_ow4k1")
+states/die/position = Vector2(712, 110.8)
+states/shoot/node = SubResource("AnimationNodeAnimation_rm8of")
+states/shoot/position = Vector2(532, 99.44)
+states/spin/node = SubResource("AnimationNodeAnimation_3pwmj")
+states/spin/position = Vector2(352.8, 100.24)
+transitions = ["Start", "spin", SubResource("AnimationNodeStateMachineTransition_8p7gf"), "shoot", "spin", SubResource("AnimationNodeStateMachineTransition_kt8mr")]
+graph_offset = Vector2(88, 20)
+
+[node name="Saucer" type="PathFollow2D"]
+rotates = false
+script = ExtResource("1_ggfwu")
+
+[node name="HitBox" parent="." instance=ExtResource("1_2la2t")]
+collision_layer = 2
+collision_mask = 4
+
+[node name="CollisionShape2D" parent="HitBox" index="0"]
+position = Vector2(0, -3)
+shape = SubResource("CircleShape2D_3dyfd")
+
+[node name="Sprite2D" type="Sprite2D" parent="HitBox"]
+texture = ExtResource("1_y8k82")
+hframes = 7
+
+[node name="Booms" type="Node2D" parent="."]
+
+[node name="Marker2D" type="Marker2D" parent="Booms"]
+
+[node name="Marker2D2" type="Marker2D" parent="Booms"]
+position = Vector2(-9, -20)
+
+[node name="Marker2D3" type="Marker2D" parent="Booms"]
+position = Vector2(-20, -1)
+
+[node name="Marker2D4" type="Marker2D" parent="Booms"]
+position = Vector2(0, 18)
+
+[node name="Marker2D5" type="Marker2D" parent="Booms"]
+position = Vector2(17, 2)
+
+[node name="Marker2D6" type="Marker2D" parent="Booms"]
+position = Vector2(16, -15)
+
+[node name="Marker2D7" type="Marker2D" parent="Booms"]
+position = Vector2(9, -26)
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_pcbru")
+
+[node name="HealthBar" parent="." instance=ExtResource("2_cw0m5")]
+offset_left = -32.0
+offset_top = -44.0
+offset_right = 32.0
+offset_bottom = -41.0
+level_low = 100
+level_med = 200
+start_health = 300
+max_health = 300
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_3s7ru")
+}
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+tree_root = SubResource("AnimationNodeStateMachine_hiv3m")
+anim_player = NodePath("../AnimationPlayer")
+
+[node name="ShootTimer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered"]
+[connection signal="died" from="HealthBar" to="." method="_on_health_bar_died"]
+[connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]
+
+[editable path="HitBox"]
