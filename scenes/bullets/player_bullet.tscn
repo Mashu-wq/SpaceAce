@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://b51xgx1g7a5r7"]
+
+[ext_resource type="PackedScene" uid="uid://dvhvjx0jsw3b6" path="res://scenes/bullets/base_bullet.tscn" id="1_pf03c"]
+[ext_resource type="Texture2D" uid="uid://df6gjia11a7ak" path="res://assets/lasers/laserBlue03.png" id="2_p6myu"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dljc6"]
+radius = 2.0
+height = 16.0
+
+[node name="PlayerBullet" instance=ExtResource("1_pf03c")]
+collision_layer = 4
+collision_mask = 18
+
+[node name="CollisionShape2D" parent="." index="0"]
+shape = SubResource("CapsuleShape2D_dljc6")
+
+[node name="Sprite2D" parent="." index="2"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_p6myu")
