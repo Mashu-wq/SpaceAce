@@ -1,0 +1,157 @@
+[gd_scene load_steps=19 format=3 uid="uid://83iyppv0cst8"]
+
+[ext_resource type="PackedScene" uid="uid://b1dsfqcs883ff" path="res://scenes/enemies/enemy_base.tscn" id="1_siasg"]
+[ext_resource type="Texture2D" uid="uid://dfnu7f2nnju8y" path="res://assets/ships/bomber_1.png" id="2_l760y"]
+[ext_resource type="Texture2D" uid="uid://lqp33dj02esc" path="res://assets/ships/bomber_2.png" id="3_ildgr"]
+[ext_resource type="Texture2D" uid="uid://lrg81q8s1eoo" path="res://assets/ships/bomber_3.png" id="4_ys60y"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4mosu"]
+atlas = ExtResource("2_l760y")
+region = Rect2(0, 0, 48, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cg0xe"]
+atlas = ExtResource("2_l760y")
+region = Rect2(48, 0, 48, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m3xyh"]
+atlas = ExtResource("2_l760y")
+region = Rect2(96, 0, 48, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d4ham"]
+atlas = ExtResource("2_l760y")
+region = Rect2(144, 0, 48, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vmior"]
+atlas = ExtResource("3_ildgr")
+region = Rect2(0, 0, 48, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ewhqw"]
+atlas = ExtResource("3_ildgr")
+region = Rect2(48, 0, 48, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_adt4u"]
+atlas = ExtResource("3_ildgr")
+region = Rect2(96, 0, 48, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ri6l"]
+atlas = ExtResource("3_ildgr")
+region = Rect2(144, 0, 48, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xh35q"]
+atlas = ExtResource("4_ys60y")
+region = Rect2(0, 0, 48, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m8ni8"]
+atlas = ExtResource("4_ys60y")
+region = Rect2(48, 0, 48, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yinbt"]
+atlas = ExtResource("4_ys60y")
+region = Rect2(96, 0, 48, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ga30g"]
+atlas = ExtResource("4_ys60y")
+region = Rect2(144, 0, 48, 58)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1nep0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4mosu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cg0xe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m3xyh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d4ham")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vmior")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ewhqw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_adt4u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ri6l")
+}],
+"loop": true,
+"name": &"new_animation",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xh35q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m8ni8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yinbt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ga30g")
+}],
+"loop": true,
+"name": &"new_animation_1",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4pq6d"]
+radius = 19.0
+height = 54.0
+
+[node name="EnemyBomber" instance=ExtResource("1_siasg")]
+shoots_at_player = true
+aims_at_player = true
+bullet_type = 2
+bullet_speed = 100.0
+bullet_wait_time = 4.0
+power_up_chance = 0.2
+kill_me_score = 30
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+sprite_frames = SubResource("SpriteFrames_1nep0")
+animation = &"new_animation_1"
+
+[node name="HitBox" parent="." index="2"]
+damage = 40
+
+[node name="CollisionShape2D" parent="HitBox" index="0"]
+shape = SubResource("CapsuleShape2D_4pq6d")
+
+[node name="HealthBar" parent="." index="5"]
+offset_left = -20.0
+offset_top = -32.0
+offset_right = 20.0
+offset_bottom = -30.0
+level_low = 50
+level_med = 120
+start_health = 200
+max_health = 200
+
+[node name="Marker2D" type="Marker2D" parent="Booms" index="0"]
+position = Vector2(0, -15)
+
+[node name="Marker2D2" type="Marker2D" parent="Booms" index="1"]
+
+[node name="Marker2D3" type="Marker2D" parent="Booms" index="2"]
+position = Vector2(0, 14)
+
+[node name="Marker2D4" type="Marker2D" parent="Booms" index="3"]
+position = Vector2(17, 0)
+
+[node name="Marker2D5" type="Marker2D" parent="Booms" index="4"]
+position = Vector2(-16, 0)
+
+[editable path="HitBox"]
