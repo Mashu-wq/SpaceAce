@@ -1,0 +1,49 @@
+[gd_scene load_steps=11 format=3 uid="uid://cfxr2cxuirjob"]
+
+[ext_resource type="PackedScene" uid="uid://d01hs82fxifl6" path="res://scenes/level_bg/level_bg.tscn" id="2_3paub"]
+[ext_resource type="PackedScene" uid="uid://2855l2srlu1l" path="res://scenes/shake_cam/shake_cam.tscn" id="2_klvas"]
+[ext_resource type="PackedScene" uid="uid://vvy5d0f4ss0n" path="res://scenes/player/player.tscn" id="3_34j3v"]
+[ext_resource type="PackedScene" uid="uid://sn8ccu0uxsu1" path="res://scenes/object_maker/object_maker.tscn" id="4_rnf4b"]
+[ext_resource type="PackedScene" uid="uid://c7ms3sthtwlba" path="res://scenes/game_over/game_over.tscn" id="7_hut3x"]
+[ext_resource type="PackedScene" uid="uid://dgay6ft40ht4b" path="res://scenes/game_ui/game_ui.tscn" id="8_7ynsd"]
+[ext_resource type="PackedScene" uid="uid://cpk75omdp6em0" path="res://scenes/wave_manager/wave_manager.tscn" id="9_4jxm2"]
+[ext_resource type="PackedScene" uid="uid://b40tikkvnh2rp" path="res://scenes/saucer_manager/saucer_manager.tscn" id="9_mmip1"]
+[ext_resource type="Script" uid="uid://bsuuumhr5o2v2" path="res://scripts/ai/ai_enemy_commander.gd" id="11_pe1ox"]
+[ext_resource type="AudioStream" uid="uid://def4vv36qb48m" path="res://assets/sounds/loops/Mercury.wav" id="11_un4wk"]
+
+[node name="Level" type="Node2D"]
+position = Vector2(10, 10)
+
+[node name="ShakeCam" parent="." instance=ExtResource("2_klvas")]
+
+[node name="LevelBg" parent="." instance=ExtResource("2_3paub")]
+
+[node name="Player" parent="." instance=ExtResource("3_34j3v")]
+position = Vector2(331, 425)
+
+[node name="ObjectMaker" parent="." instance=ExtResource("4_rnf4b")]
+z_index = 1
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="GameUi" parent="CanvasLayer" instance=ExtResource("8_7ynsd")]
+
+[node name="GameOver" parent="CanvasLayer" instance=ExtResource("7_hut3x")]
+visible = false
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_un4wk")
+volume_db = -10.0
+autoplay = true
+
+[node name="WaveManager" parent="." instance=ExtResource("9_4jxm2")]
+
+[node name="SaucerManager" parent="." instance=ExtResource("9_mmip1")]
+
+[node name="AIEnemyCommander" type="Node" parent="."]
+script = ExtResource("11_pe1ox")
+
+[node name="DebugLabel" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 16
